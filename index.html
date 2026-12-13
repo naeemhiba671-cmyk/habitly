@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC" id="themeColorMeta">
+  <meta name="description" content="Habitly is a simple daily habit tracker that helps you build consistency, one small step at a time.">
+  <title>Habitly | Daily Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('habitly-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark)) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Habitly home"><span class="brand-mark" aria-hidden="true">H<span class="brand-dot">.</span></span> habitly</a>
+      <div class="header-actions">
+        <p class="today-date" id="todayDate"></p>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <section class="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SMALL STEPS. BIG CHANGE.</p>
+        <h1 id="welcomeTitle">Build better habits, <span>one day at a time.</span></h1>
+        <p class="welcome-text">A little progress each day adds up to remarkable results. Make today count with Habitly.</p>
+        <p class="welcome-note"><span aria-hidden="true">✦</span> Your journey starts with one small step</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+        <span class="art-sun"></span><span class="art-stem"></span>
+        <span class="art-leaf leaf-one"></span><span class="art-leaf leaf-two"></span><span class="art-leaf leaf-three"></span>
+        <span class="art-ground"></span><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+      </div>
+    </section>
+
+    <section class="quote-card" aria-label="Daily inspiration">
+      <span class="quote-symbol" aria-hidden="true">“</span>
+      <div class="quote-content">
+        <p class="eyebrow">A LITTLE INSPIRATION</p>
+        <p class="quote-text" id="dailyQuote" aria-live="polite">Loading your daily inspiration...</p>
+        <p class="quote-author" id="quoteAuthor"></p>
+      </div>
+      <span class="quote-spark" aria-hidden="true">✧</span>
+    </section>
+
+    <section class="overview" aria-labelledby="overviewTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR DAILY SNAPSHOT</p><h2 id="overviewTitle">Today's overview</h2></div>
+        <span class="overview-date" id="overviewDate"></span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card stat-primary">
+          <div class="stat-topline"><span class="stat-label">Done today</span><span class="stat-icon" aria-hidden="true">✓</span></div>
+          <p class="stat-value" id="doneCount">0<span>/0</span></p>
+          <div class="stat-track" aria-label="Today's completion progress"><span id="progressBar"></span></div>
+          <p class="stat-foot" id="progressMessage">Every small step counts</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline"><span class="stat-label">Best streak</span><span class="stat-icon flame" aria-hidden="true">🔥</span></div>
+          <p class="stat-value" id="bestStreak">0 <small>days</small></p>
+          <p class="stat-foot">Your longest current habit streak</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline"><span class="stat-label">Weekly completion</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+          <p class="stat-value" id="weeklyRate">0<span>%</span></p>
+          <p class="stat-foot">Across your habits in the last 7 days</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="insights-section" aria-labelledby="insightsTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">CONSISTENCY OVER TIME</p><h2 id="insightsTitle">Weekly insights</h2></div>
+      </div>
+      <article class="chart-card">
+        <div class="chart-heading">
+          <div><h3>Your last 7 days</h3><p>Daily habit completion at a glance</p></div>
+          <span class="chart-legend"><i aria-hidden="true"></i> Completed</span>
+        </div>
+        <div class="weekly-chart" id="weeklyChart" role="img" aria-label="Weekly habit completion chart"></div>
+        <p class="chart-note" id="chartNote">Each bar shows the share of your habits completed on that day.</p>
+      </article>
+    </section>
+
+    <section class="habits-section" aria-labelledby="habitsTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">MAKE IT HAPPEN</p><h2 id="habitsTitle">Your habits</h2></div>
+        <span class="habit-count" id="habitCount">0 habits</span>
+      </div>
+
+      <section class="add-habit-panel" aria-labelledby="addHabitTitle">
+        <div class="form-heading"><div><p class="eyebrow">START SOMETHING GOOD</p><h3 id="addHabitTitle">Add a new habit</h3></div><span class="form-spark" aria-hidden="true">✦</span></div>
+        <form id="habitForm" novalidate>
+          <label class="input-label" for="habitName">What would you like to work on?</label>
+          <div class="add-row">
+            <input id="habitName" name="habitName" type="text" maxlength="60" placeholder="e.g. Read for 15 minutes" autocomplete="off" required>
+            <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add habit</button>
+          </div>
+          <div class="emoji-row">
+            <span class="input-label">Choose an icon</span>
+            <div class="emoji-picker" id="emojiPicker" aria-label="Choose a habit emoji">
+              <button class="emoji-option selected" type="button" data-emoji="🌱" aria-label="Seedling" aria-pressed="true">🌱</button>
+              <button class="emoji-option" type="button" data-emoji="💧" aria-label="Water" aria-pressed="false">💧</button>
+              <button class="emoji-option" type="button" data-emoji="📚" aria-label="Books" aria-pressed="false">📚</button>
+              <button class="emoji-option" type="button" data-emoji="🏃" aria-label="Running" aria-pressed="false">🏃</button>
+              <button class="emoji-option" type="button" data-emoji="🧘" aria-label="Meditation" aria-pressed="false">🧘</button>
+              <button class="emoji-option" type="button" data-emoji="🌙" aria-label="Moon" aria-pressed="false">🌙</button>
+              <button class="emoji-option" type="button" data-emoji="🎯" aria-label="Target" aria-pressed="false">🎯</button>
+            </div>
+          </div>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="filter-row">
+        <div class="filter-buttons" id="filterButtons" role="group" aria-label="Filter habits">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All habits</button>
+          <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Done today</button>
+          <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+        </div>
+        <span class="filter-result" id="filterResult" aria-live="polite"></span>
+      </div>
+      <div class="habits-grid" id="habitsGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-emoji" aria-hidden="true">🌿</span><h3>Your habit list is ready to grow</h3><p>Add your first habit above and start building a routine that works for you.</p>
+      </div>
+      <div class="empty-state" id="filterEmptyState" hidden>
+        <span class="empty-emoji" aria-hidden="true">✨</span><h3>Nothing to show here yet</h3><p>Try another filter or update your habits to see them here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with care for your everyday progress · <a href="https://codgen.in/" target="_blank" rel="noopener noreferrer">CodGen</a></p>
+    <span aria-hidden="true">✦</span>
+  </footer>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
