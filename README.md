@@ -1,4 +1,4 @@
-# Habitly — Daily Habit Tracker
+# Habitly-Daily Habit Tracker
 
 Habitly is a responsive daily habit tracker that helps you build consistency, record daily completions, and understand your progress over time.
 
